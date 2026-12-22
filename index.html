@@ -1,85 +1,423 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>THE CHAOS ZONE 💀</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE LAST EPISODE | An Interactive Anime</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&display=swap');
 
-  <style>
-    body {
-      background: #ffd6e7;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 40px 15px;
-      color: #542344;
-    }
-
-    h1 {
-      font-size: 35px;
-    }
-
-    .box {
-      background: white;
-      padding: 25px;
-      border-radius: 25px;
-      margin-top: 30px;
-      box-shadow: 0 5px 20px #e89abb;
-    }
-
-    button {
-      background: #ff70a6;
-      color: white;
-      border: none;
-      padding: 15px 25px;
-      border-radius: 20px;
-      font-size: 17px;
-      margin: 10px;
-      cursor: pointer;
-    }
-
-    button:active {
-      transform: scale(0.95);
-    }
-  </style>
+:root{
+ --bg:#080914;
+ --pink:#ff4e9b;
+ --blue:#66d9ff;
+ --purple:#a78bfa;
+ --white:#f4f3ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:'Rajdhani',sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 15% 20%,#34205b55,transparent 40%),
+ radial-gradient(ellipse at 85% 70%,#123d6555,transparent 40%),
+ linear-gradient(135deg,#080914,#101124 55%,#090a17);
+}
+button{font-family:inherit;cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{
+ position:absolute;width:2px;height:2px;border-radius:50%;
+ background:#fff;opacity:.7;animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.12;transform:scale(2)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.4}}
+@keyframes glitch{
+ 0%,100%{transform:translate(0)}
+ 20%{transform:translate(-2px,1px)}
+ 40%{transform:translate(2px,-1px)}
+ 60%{transform:translate(-1px,-1px)}
+}
+@keyframes float{50%{transform:translateY(-8px)}}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;border-bottom:1px solid #ffffff15;
+ position:sticky;top:0;background:#080914dd;backdrop-filter:blur(12px);
+ z-index:5;
+}
+.logo{font-family:Orbitron;font-size:12px;letter-spacing:3px;color:var(--blue)}
+.status{font-size:12px;color:#aaa;letter-spacing:2px}
+main{max-width:850px;margin:auto;padding:0 22px}
+section{padding:65px 0;animation:appear .8s ease}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.tag{color:var(--pink);letter-spacing:5px;font-size:12px;font-weight:bold}
+h1{
+ font-family:Orbitron,sans-serif;font-size:clamp(36px,9vw,78px);
+ line-height:1.15;margin:20px 0;
+ text-shadow:0 0 30px #9d70ff66;
+}
+h2{font-family:Orbitron;font-size:clamp(22px,5vw,32px);line-height:1.4}
+h3{font-family:Orbitron;font-size:15px;color:var(--blue)}
+p{font-size:19px;line-height:1.65;color:#c6c5d8}
+.subtitle{font-size:20px;color:#aaa}
+.glow{color:var(--blue);text-shadow:0 0 18px #66d9ff88}
+.pink{color:var(--pink)}
+button{
+ border:1px solid #8c8bba66;color:white;background:#ffffff0b;
+ padding:13px 22px;border-radius:5px;font-size:16px;
+ transition:.25s;
+}
+button:hover{background:#9b82ff25;border-color:var(--blue);transform:translateY(-2px)}
+.primary{
+ background:linear-gradient(100deg,#7c4dff,#db438d);
+ border:0;font-family:Orbitron;font-size:12px;letter-spacing:1px;
+ padding:17px 25px;box-shadow:0 0 25px #9a59ff33;
+}
+.center{text-align:center}
+.card{
+ border:1px solid #a6a1d52a;background:#ffffff08;
+ padding:23px;border-radius:12px;margin:16px 0;
+ box-shadow:0 12px 40px #0003;
+}
+.episode{
+ color:var(--pink);font-family:Orbitron;font-size:11px;letter-spacing:3px;
+ margin-bottom:18px;
+}
+.dialogue{
+ border-left:2px solid var(--purple);padding:12px 17px;
+ background:#a78bfa0c;margin:20px 0;
+}
+.dialogue b{color:var(--blue)}
+.choices{display:grid;gap:12px;margin-top:25px}
+.choice{text-align:left;width:100%;padding:17px;border-radius:8px}
+.choice span{color:var(--pink);margin-right:12px}
+.hidden{display:none!important}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#a78bfa88,transparent);margin:35px 0}
+.small{font-size:13px;color:#777}
+#story{min-height:500px}
+#message{
+ color:var(--pink);font-family:Orbitron;font-size:13px;
+ min-height:25px;margin-top:20px;
+}
+input{
+ background:#111226;color:white;border:1px solid #777;
+ padding:14px;width:100%;border-radius:6px;font-size:18px;
+}
+footer{text-align:center;padding:40px 20px;color:#777;border-top:1px solid #ffffff15}
+#secret{border:1px dashed var(--pink);padding:25px;border-radius:12px}
+.progress{height:3px;background:#29283e;margin:25px 0}
+#bar{height:3px;background:linear-gradient(90deg,var(--pink),var(--blue));width:0;transition:.4s}
+a{color:var(--blue)}
+</style>
 </head>
-
 <body>
+<div id="stars"></div>
 
-  <h1>WELCOME HUMAN 💀</h1>
+<header>
+ <div class="logo">✦ THE LAST EPISODE</div>
+ <div class="status" id="status">WORLD 01 // ONLINE</div>
+</header>
 
-  <p>You have officially entered the chaos zone.</p>
+<main>
+<section class="hero" id="home">
+ <div class="tag">AN INTERACTIVE ANIME EXPERIENCE</div>
+ <h1>THE LAST<br><span class="glow">EPISODE.</span></h1>
+ <p class="subtitle">Some stories are written.<br>Some stories remember you.</p>
+ <p class="small">A mystery • A time loop • A secret • YOU</p>
+ <div style="margin-top:30px">
+  <button class="primary" onclick="start()">BEGIN THE STORY ↗</button>
+ </div>
+ <p class="small" style="margin-top:45px">WARNING: NOTHING IS WHAT IT SEEMS.</p>
+</section>
 
-  <div class="box">
-    <h2>Feeling bored? 😭</h2>
+<div class="divider"></div>
 
-    <p id="message">Click the button. DO IT.</p>
+<section id="story" class="hidden">
+ <div class="episode" id="episode">EPISODE 01</div>
+ <div class="progress"><div id="bar"></div></div>
+ <h2 id="title"></h2>
+ <div id="scene"></div>
+ <div class="choices" id="choices"></div>
+ <div id="message"></div>
+</section>
 
-    <button onclick="changeMessage()">
-      CLICK ME!!!
-    </button>
-  </div>
+<section id="secret" class="hidden">
+ <div class="tag">UNAUTHORIZED ACCESS</div>
+ <h2>THE SECRET ROOM</h2>
+ <p>You've found something that wasn't supposed to exist.</p>
+ <p class="small">A password is hidden somewhere in the story.</p>
+ <input id="password" placeholder="ENTER SECRET CODE..." autocomplete="off">
+ <button class="primary" style="margin-top:15px" onclick="unlock()">UNLOCK</button>
+ <div id="secretResult"></div>
+</section>
 
-  <script>
-    function changeMessage() {
+<section id="diary">
+ <div class="tag">FRAGMENTS OF MEMORY</div>
+ <h2>THE LOST DIARY.</h2>
+ <div class="card">
+  <h3>ENTRY 001</h3>
+  <p>"I keep having the same dream. A train station. A girl in a black coat. And a clock that refuses to move."</p>
+ </div>
+ <div class="card">
+  <h3>ENTRY 002</h3>
+  <p>"Everyone says it is my first day here. But why does everyone look like they already know me?"</p>
+ </div>
+ <div class="card">
+  <h3>ENTRY 003</h3>
+  <p>"There are six episodes in this story. But I remember seven."</p>
+ </div>
+ <p class="small">P.S. Look carefully at the first letter of each diary entry title.</p>
+</section>
 
-      const messages = [
-        "WHY ARE YOU HERE 😭",
-        "GO DRINK SOME WATER 💀",
-        "YOU ARE ICONIC. UNFORTUNATELY.",
-        "THE WIFI IS JUDGING YOU.",
-        "CONGRATULATIONS. YOU DID NOTHING.",
-        "404: BRAIN NOT FOUND 🤡",
-        "BESTIE, GET A LIFE 😭",
-        "THIS WEBSITE HAS NO PURPOSE."
-      ];
+<section class="center">
+ <div class="tag">TRANSMISSION DETECTED</div>
+ <h2>Someone is watching.</h2>
+ <p id="watcher">You think you're alone in this story?</p>
+ <button onclick="watcherMessage()">CHECK THE SIGNAL</button>
+</section>
 
-      const random = Math.floor(
-        Math.random() * messages.length
-      );
+<section id="endingArea" class="hidden center">
+ <div class="divider"></div>
+ <div class="tag">END OF TRANSMISSION</div>
+ <h2 id="endingTitle"></h2>
+ <p id="endingText"></p>
+ <div class="card">
+  <h3>YOUR STORY SUMMARY</h3>
+  <p id="summary"></p>
+ </div>
+ <button class="primary" onclick="restart()">PLAY AGAIN ↻</button>
+</section>
 
-      document.getElementById("message").innerText =
-        messages[random];
-    }
-  </script>
+</main>
 
+<footer>
+ <div class="logo">THE LAST EPISODE ✦</div>
+ <p class="small">A story inside a story. A world inside a screen.</p>
+ <p class="small">If you found this, maybe it found you first.</p>
+ <p class="small">© 2026 // END OF FILE</p>
+</footer>
+
+<script>
+const stars=document.getElementById("stars");
+for(let i=0;i<100;i++){
+ let s=document.createElement("i");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ stars.appendChild(s);
+}
+
+let step=0,trust=0,curiosity=0,bravery=0,secret=false;
+let decisions=[];
+
+const scenes=[
+{
+ ep:"EPISODE 01 // THE ARRIVAL",
+ title:"THE TRAIN THAT NEVER ARRIVES.",
+ text:`It is 11:47 PM. Rain hits the windows of an empty train station.
+You wake up on a bench. You don't remember coming here.
+Your phone lights up. One notification.
+
+<div class="dialogue"><b>UNKNOWN:</b> "Don't get on the train."</div>
+Across the platform, a girl in a black coat is staring directly at you.
+Then the station clock stops.`,
+ options:[
+ ["Approach the girl.","girl",1,0,1],
+ ["Read the message again.","phone",0,2,0],
+ ["Walk towards the train.","train",0,0,2]
+ ]
+},
+{
+ ep:"EPISODE 02 // THE STRANGER",
+ title:"SHE KNOWS YOUR NAME.",
+ text:`The girl finally speaks.
+
+<div class="dialogue"><b>GIRL:</b> "You're late. Again."</div>
+You ask her who she is.
+
+<div class="dialogue"><b>GIRL:</b> "You really don't remember me? That's unfortunate."</div>
+She hands you a photograph. It shows you standing beside her.
+The date on the back is from TEN YEARS AGO.`,
+ options:[
+ ["Ask what happened ten years ago.","past",1,2,0],
+ ["Demand to know her identity.","identity",0,0,2],
+ ["Keep the photograph.","photo",2,1,0]
+ ]
+},
+{
+ ep:"EPISODE 03 // THE GLITCH",
+ title:"THIS WORLD IS BROKEN.",
+ text:`Suddenly, the station lights flicker.
+Your phone starts typing by itself.
+
+<div class="dialogue"><b>SYSTEM:</b> "ERROR 404 — MEMORY NOT FOUND."</div>
+The girl grabs your arm.
+
+<b>GIRL:</b> "Listen carefully. This isn't the first time you've been here."</div>
+A train arrives. Its destination display reads: YOUR BEDROOM.`,
+ options:[
+ ["Enter the train.","enter",0,0,2],
+ ["Ask her to come with you.","together",2,1,0],
+ ["Stay and investigate the glitch.","glitch",0,3,1]
+ ]
+},
+{
+ ep:"EPISODE 04 // THE BETRAYAL",
+ title:"YOUR BEST FRIEND ISN'T REAL.",
+ text:`Inside the train, a familiar voice comes from the speakers.
+
+<div class="dialogue"><b>VOICE:</b> "Finally. I was getting tired of pretending."</div>
+The girl looks away.
+
+<b>GIRL:</b> "I didn't want you to find out like this."</b>
+Your reflection in the window smiles.
+But you aren't smiling.`,
+ options:[
+ ["Confront the girl.","confront",1,1,2],
+ ["Talk to the reflection.","reflection",0,3,0],
+ ["Pull the emergency stop.","stop",0,0,3]
+ ]
+},
+{
+ ep:"EPISODE 05 // THE TRUTH",
+ title:"YOU WROTE THE STORY.",
+ text:`The train disappears. You are standing in a room filled with screens.
+Every screen shows a different version of your journey.
+
+A voice speaks from behind you.
+
+<div class="dialogue"><b>UNKNOWN:</b> "You keep asking who created this world."</div>
+A screen turns on. It shows the first page of this website.
+
+<b>UNKNOWN:</b> "Look at the author."</b>
+
+The screen displays one word: YOU.`,
+ options:[
+ ["Accept the truth.","accept",2,2,0],
+ ["Destroy the screens.","destroy",0,0,3],
+ ["Ask why the girl was hiding it.","girltruth",2,1,1]
+ ]
+},
+{
+ ep:"EPISODE 06 // THE FINAL CHOICE",
+ title:"ONE LAST DECISION.",
+ text:`Everything goes silent.
+The girl stands in front of a door.
+
+<b>GIRL:</b> "You can leave. You can stay. Or you can find out what happens when the story ends."</b>
+
+Behind her, the clock starts ticking again.
+
+A final message appears:
+
+<div class="dialogue"><b>SYSTEM:</b> "CHOOSE YOUR REALITY."</div>`,
+ options:[
+ ["Leave this world forever.","leave",0,0,2],
+ ["Stay with the girl.","stay",3,0,0],
+ ["Open the door marked 07.","door",0,4,1]
+ ]
+}
+];
+
+function start(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("story").classList.remove("hidden");
+ document.getElementById("diary").scrollIntoView({behavior:"smooth"});
+ showScene();
+}
+function showScene(){
+ let s=scenes[step];
+ document.getElementById("episode").textContent=s.ep;
+ document.getElementById("title").textContent=s.title;
+ document.getElementById("scene").innerHTML="<p>"+s.text+"</p>";
+ document.getElementById("bar").style.width=((step+1)/6*100)+"%";
+ document.getElementById("status").textContent="EPISODE "+(step+1)+" // LIVE";
+ let c=document.getElementById("choices");
+ c.innerHTML="";
+ s.options.forEach((o,i)=>{
+  let b=document.createElement("button");
+  b.className="choice";
+  b.innerHTML="<span>0"+(i+1)+"</span>"+o[0];
+  b.onclick=()=>choose(o);
+  c.appendChild(b);
+ });
+}
+function choose(o){
+ decisions.push(o[1]);
+ trust+=o[2];curiosity+=o[3];bravery+=o[4];
+ step++;
+ if(step<scenes.length){
+  showScene();
+  document.getElementById("message").textContent=
+  "CHOICE SAVED. THE STORY REMEMBERS.";
+  document.getElementById("story").scrollIntoView({behavior:"smooth"});
+ }else endStory();
+}
+function endStory(){
+ document.getElementById("choices").innerHTML="";
+ document.getElementById("episode").textContent="FINAL TRANSMISSION";
+ document.getElementById("title").textContent="THE STORY IS COMPLETE.";
+ document.getElementById("scene").innerHTML=
+ "<p>But not every ending is the same. Your decisions have shaped this world.</p>";
+ let title,text;
+ if(curiosity>=6){
+  title="ENDING 04 — THE AUTHOR";
+  text="You opened the forbidden door. You discover that the story has been rewriting itself. Then you find a blank page. It is waiting for your next choice.";
+ }else if(trust>=5){
+  title="ENDING 02 — THE PROMISE";
+  text="You choose to stay. The girl finally remembers everything. The station lights turn on. For the first time, the clock moves forward.";
+ }else if(bravery>=6){
+  title="ENDING 03 — THE ESCAPE";
+  text="You break the loop. The train disappears. You wake up in a familiar world. But your phone has one new notification: 'ROUND TWO?'";
+ }else{
+  title="ENDING 01 — THE RESET";
+  text="You leave the station. Everything fades to black. A familiar notification appears: 'Don't get on the train.'";
+ }
+ document.getElementById("endingTitle").textContent=title;
+ document.getElementById("endingText").textContent=text;
+ document.getElementById("summary").textContent=
+ "Trust: "+trust+" | Curiosity: "+curiosity+" | Bravery: "+bravery;
+ document.getElementById("endingArea").classList.remove("hidden");
+ document.getElementById("endingArea").scrollIntoView({behavior:"smooth"});
+ document.getElementById("status").textContent="STORY // COMPLETED";
+}
+function restart(){
+ step=0;trust=0;curiosity=0;bravery=0;decisions=[];
+ document.getElementById("endingArea").classList.add("hidden");
+ document.getElementById("story").classList.remove("hidden");
+ showScene();
+ document.getElementById("story").scrollIntoView({behavior:"smooth"});
+}
+function watcherMessage(){
+ let w=document.getElementById("watcher");
+ w.textContent="I KNOW YOU CLICKED THAT. — UNKNOWN USER 07";
+ w.style.animation="glitch .3s 3";
+ document.getElementById("status").textContent="WARNING // SOMEONE CONNECTED";
+}
+function unlock(){
+ let p=document.getElementById("password").value.trim().toUpperCase();
+ let r=document.getElementById("secretResult");
+ if(p==="MEMORY"){
+  secret=true;
+  r.innerHTML="<h3>ACCESS GRANTED.</h3><p>There was never a first episode. You have been here before. And the girl? She is the one who remembers every ending.</p><p class='pink'>SECRET FILE 007 // THE LOOP IS NOT OVER.</p>";
+ }else{
+  r.innerHTML="<p class='pink'>ACCESS DENIED. TRY AGAIN.</p>";
+ }
+}
+let taps=0;
+document.querySelector(".logo").addEventListener("click",()=>{
+ taps++;
+ if(taps===7){
+  alert("SYSTEM MESSAGE: YOU WERE NEVER SUPPOSED TO FIND THIS.");
+  taps=0;
+ }
+});
+</script>
 </body>
 </html>
