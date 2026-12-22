@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>THE CHAOS ZONE 💀</title>
+
+  <style>
+    body {
+      background: #ffd6e7;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 15px;
+      color: #542344;
+    }
+
+    h1 {
+      font-size: 35px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      margin-top: 30px;
+      box-shadow: 0 5px 20px #e89abb;
+    }
+
+    button {
+      background: #ff70a6;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 17px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>WELCOME HUMAN 💀</h1>
+
+  <p>You have officially entered the chaos zone.</p>
+
+  <div class="box">
+    <h2>Feeling bored? 😭</h2>
+
+    <p id="message">Click the button. DO IT.</p>
+
+    <button onclick="changeMessage()">
+      CLICK ME!!!
+    </button>
+  </div>
+
+  <script>
+    function changeMessage() {
+
+      const messages = [
+        "WHY ARE YOU HERE 😭",
+        "GO DRINK SOME WATER 💀",
+        "YOU ARE ICONIC. UNFORTUNATELY.",
+        "THE WIFI IS JUDGING YOU.",
+        "CONGRATULATIONS. YOU DID NOTHING.",
+        "404: BRAIN NOT FOUND 🤡",
+        "BESTIE, GET A LIFE 😭",
+        "THIS WEBSITE HAS NO PURPOSE."
+      ];
+
+      const random = Math.floor(
+        Math.random() * messages.length
+      );
+
+      document.getElementById("message").innerText =
+        messages[random];
+    }
+  </script>
+
+</body>
+</html>
